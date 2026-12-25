@@ -1,0 +1,19 @@
+# Sawabona C++ SDK, from an extracted release archive: point PKG_CONFIG_PATH
+# at <archive>/lib/pkgconfig. Paths are relative to this file, so the archive
+# works wherever it is extracted.
+#
+# Requires the C SDK's sawabona-sdk.pc, shipped beside this file, which links
+# the C SDK and the kernel's SHARED library with an rpath to this lib/
+# directory. A program shipped elsewhere carries libsawabona_proof_ffi beside
+# it, or links the static kernel instead (see the README).
+prefix=${pcfiledir}/../..
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: sawabona-sdk-cpp
+Description: Sawabona C++ SDK (C++17), a facade over the Sawabona C SDK
+URL: https://github.com/kionowo/sawabona-sdk-cpp
+Version: @VERSION@
+Requires: sawabona-sdk = @C_SDK_VERSION@
+Cflags: -I${includedir}
+Libs: -L${libdir} -lsawabona_cpp
